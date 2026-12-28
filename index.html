@@ -1,238 +1,250 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101827">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f8fa">
 <title>Ledger Academy</title>
-<link rel="manifest" href="./manifest.webmanifest">
 <style>
-:root{--bg:#0b1220;--panel:#141f30;--panel2:#1b293d;--text:#edf3fc;--muted:#9aabc1;--blue:#69a7ff;--green:#55d6a0;--red:#ff7777;--border:#293950}
+:root{--bg:#f7f8fa;--card:#fff;--ink:#202938;--muted:#8992a1;--line:#e9edf2;--blue:#4169e1;--soft:#edf1ff;--green:#16845a;--red:#c34d4d}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
 button,input,select{font:inherit}
-.app{max-width:950px;margin:auto;padding:20px 15px 70px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
-.logo{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--blue);color:#071326;font-weight:900;margin-right:9px}
-h1{font-size:20px;margin:0}
-h2{font-size:23px;margin:0 0 8px}
-h3{font-size:16px;margin:0 0 8px}
-p{line-height:1.5}
+button{cursor:pointer}
+.app{max-width:1100px;margin:auto;padding:25px 24px 100px}
+header{height:55px;display:flex;align-items:center;justify-content:space-between;margin-bottom:32px}
+.brand{display:flex;align-items:center;gap:11px;font-size:18px;font-weight:750}
+.logo{width:36px;height:36px;background:var(--blue);color:white;border-radius:11px;display:grid;place-items:center}
+.user{background:var(--soft);color:var(--blue);padding:8px 12px;border-radius:30px;font-size:12px;font-weight:700}
+.layout{display:grid;grid-template-columns:190px 1fr;gap:35px}
+aside{position:sticky;top:20px;height:max-content}
+.nav{display:grid;gap:5px}
+.nav button,.mobile button{border:0;background:none;color:var(--muted);padding:12px;text-align:left;border-radius:10px;font-weight:600}
+.nav button.active,.mobile button.active{background:var(--soft);color:var(--blue)}
+main{min-width:0}
+.page{display:none;animation:appear .22s ease}
+.page.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+h1{font-size:30px;letter-spacing:-1px;margin:0}
+h2{font-size:17px;margin:0}
+h3{font-size:15px;margin:0}
+.sub{color:var(--muted);margin:6px 0 24px;font-size:13px}
+.eyebrow{font-size:10px;letter-spacing:1.2px;color:var(--blue);font-weight:800;margin-bottom:6px}
+.grid{display:grid;gap:14px}
+.stats{grid-template-columns:repeat(3,1fr);margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}
+.stat-label{font-size:11px;color:var(--muted)}
+.stat-value{font-size:25px;font-weight:750;letter-spacing:-1px;margin-top:5px}
+.hero{background:#202938;color:white;padding:25px;border-radius:18px;margin-bottom:16px}
+.hero p{color:#b9c2d0;font-size:13px;margin:5px 0 16px}
+.hero h2{font-size:22px}
+.btn{border:0;border-radius:9px;background:var(--blue);color:white;padding:10px 14px;font-size:12px;font-weight:700;transition:.18s}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn.secondary{background:#f0f2f6;color:#4d596a}
+.btn.danger{background:#fff0ef;color:var(--red)}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
+.split{grid-template-columns:1.2fr .8fr}
+.section{display:flex;align-items:center;justify-content:space-between;margin:22px 0 12px;gap:10px}
 .muted{color:var(--muted)}
-.small{font-size:13px}
-.xp{padding:10px 13px;border:1px solid var(--border);background:var(--panel);border-radius:12px;white-space:nowrap}
-nav{display:flex;gap:7px;overflow-x:auto;padding:5px 0 15px;margin-bottom:15px}
-nav a{white-space:nowrap;text-decoration:none;color:var(--muted);background:var(--panel);border:1px solid var(--border);padding:10px 14px;border-radius:11px;transition:.2s}
-nav a:hover,nav a:focus{background:var(--blue);color:#071326;transform:translateY(-2px)}
-.page{display:none}
-#home{display:block}
-.page:target{display:block;animation:pageIn .3s ease both}
-body:has(.page:target) #home:not(:target){display:none}
-@keyframes pageIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
-@keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.025)}100%{transform:scale(1)}}
-@keyframes pulse{50%{color:var(--green);transform:scale(1.08)}}
-.card,.lesson,.task,.client{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:16px;margin:12px 0;animation:pageIn .35s ease both}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
-.stat{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:13px}
-.stat strong{display:block;font-size:22px;margin-top:5px}
-.stat span{font-size:12px;color:var(--muted)}
-.btn{display:inline-block;border:0;border-radius:10px;padding:11px 15px;background:var(--blue);color:#071326;font-weight:800;cursor:pointer;text-decoration:none;transition:transform .16s,filter .16s,box-shadow .16s}
-.btn:hover{filter:brightness(1.1);transform:translateY(-2px);box-shadow:0 5px 18px #0003}
-.btn:active{transform:scale(.96)}
-.btn:disabled{opacity:.55;cursor:default;transform:none}
-.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--border)}
-input,select{width:100%;padding:12px;background:#0c1727;border:1px solid var(--border);border-radius:10px;color:var(--text);margin:5px 0 12px}
-label{display:block;color:var(--muted);font-size:13px}
-.feedback{padding:10px;margin-top:10px;background:var(--panel2);border-radius:9px;display:none;line-height:1.5}
-.feedback.show{display:block;animation:pop .3s ease}
-.progress{height:9px;background:var(--panel2);border-radius:10px;overflow:hidden;margin:10px 0}
-.progress div{height:100%;background:var(--green);width:0;transition:width .7s cubic-bezier(.2,.8,.2,1)}
-.notice{padding:13px;background:#182b3c;border:1px solid #2b4b68;border-radius:12px;color:#c9def5;font-size:13px}
-.language-buttons{display:flex;gap:9px;margin:10px 0}
-.language-buttons button{flex:1}
-.language-buttons button.selected{outline:2px solid var(--blue);background:#263b57}
-.completed{border-color:#347c67}
-.xp-pulse{animation:pulse .55s ease}
-footer{text-align:center;color:var(--muted);font-size:12px;margin-top:30px}
-@media(max-width:600px){.grid{grid-template-columns:1fr}.app{padding:16px 12px}.stats{gap:6px}.stat{padding:10px}.stat strong{font-size:19px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+.small{font-size:12px}
+.bar{height:7px;border-radius:20px;background:#edf0f4;overflow:hidden;margin-top:9px}
+.bar span{display:block;height:100%;background:var(--blue);transition:width .4s}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.row-main{flex:1;min-width:0}
+.row-main strong{display:block;font-size:13px}
+.row-main small{color:var(--muted);font-size:11px}
+.icon{width:36px;height:36px;background:#f1f3f7;border-radius:11px;display:grid;place-items:center}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lesson{display:flex;flex-direction:column;gap:10px}
+.lesson p,.client p{font-size:12px;color:var(--muted);margin:0}
+.tag{font-size:10px;color:var(--muted);background:#f1f3f7;padding:5px 8px;border-radius:7px;font-weight:700}
+.tag.done{background:#e8f7ef;color:var(--green)}
+.lesson-head{display:flex;justify-content:space-between;align-items:center}
+.client-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.client-meta small{display:block;color:var(--muted);font-size:10px}
+.client-meta strong{font-size:13px}
+.choice{display:block;width:100%;text-align:left;padding:11px;border:1px solid var(--line);border-radius:9px;background:white;margin-top:8px;font-size:12px}
+.choice:hover{border-color:var(--blue);background:var(--soft)}
+.feedback{padding:10px;border-radius:8px;margin-top:10px;font-size:12px}
+.good{background:#e8f7ef;color:var(--green)}
+.bad{background:#fff0ef;color:var(--red)}
+.field{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;background:white;margin:7px 0 15px}
+.setting{padding:12px 0;border-bottom:1px solid var(--line)}
+.setting:last-child{border:0}
+.mobile{display:none}
+.toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,15px);opacity:0;background:#202938;color:white;padding:10px 16px;border-radius:9px;font-size:12px;transition:.2s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:700px){
+.app{padding:16px 15px 95px}
+.layout{display:block}
+aside{display:none}
+header{margin-bottom:23px}
+h1{font-size:26px}
+.card{padding:15px}
+.stats{gap:8px}
+.stat-value{font-size:20px}
+.stat-label{font-size:10px}
+.split{grid-template-columns:1fr}
+.mobile{position:fixed;z-index:5;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,1fr);background:#ffffffed;backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:7px 4px calc(7px + env(safe-area-inset-bottom))}
+.mobile button{text-align:center;padding:8px 1px;font-size:10px}
+.cards{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="app">
 <header>
- <div>
-  <div><span class="logo">L</span><strong>Ledger Academy</strong></div>
-  <div class="muted small" data-t="tagline">Your bookkeeping training ground</div>
- </div>
- <div class="xp"><span id="xpTop">0</span> XP</div>
+ <div class="brand"><div class="logo">L</div>Ledger Academy</div>
+ <div class="user" id="rankPill">Starter · 0 XP</div>
 </header>
-
-<nav aria-label="Main navigation">
- <a href="#home" data-t="navHome">Overview</a>
- <a href="#lessons" data-t="navLessons">Lessons</a>
- <a href="#clients" data-t="navClients">Clients</a>
- <a href="#books" data-t="navBooks">Bookkeeping</a>
- <a href="#progress" data-t="navProgress">Progress</a>
- <a href="#settings" data-t="navSettings">Settings</a>
-</nav>
-
+<div class="layout">
+<aside>
+ <nav class="nav">
+  <button class="active" data-page="home">⌂ &nbsp; Home</button>
+  <button data-page="lessons">▤ &nbsp; Lessons</button>
+  <button data-page="clients">♙ &nbsp; Clients</button>
+  <button data-page="practice">▦ &nbsp; Practice</button>
+  <button data-page="progress">↗ &nbsp; Progress</button>
+  <button data-page="settings">⚙ &nbsp; Settings</button>
+ </nav>
+</aside>
 <main>
-<section class="page" id="home">
- <h2 id="welcome">Welcome, trainee.</h2>
- <p class="muted" data-t="homeIntro">Learn accounting, practise with fictional clients, and build your skills.</p>
- <div class="stats">
-  <div class="stat"><span data-t="totalXP">Total XP</span><strong id="xpHome">0</strong></div>
-  <div class="stat"><span data-t="lessonsDone">Lessons completed</span><strong id="lessonCount">0/8</strong></div>
-  <div class="stat"><span data-t="tasksDone">Tasks completed</span><strong id="taskCount">0/6</strong></div>
+<section class="page active" id="home">
+ <div class="eyebrow" data-en="YOUR WORKSPACE" data-it="LA TUA AREA">YOUR WORKSPACE</div>
+ <h1><span data-en="Welcome back" data-it="Bentornato">Welcome back</span><span id="welcomeName"></span></h1>
+ <p class="sub" data-en="Build your bookkeeping skills one step at a time." data-it="Migliora le tue competenze contabili un passo alla volta.">Build your bookkeeping skills one step at a time.</p>
+ <div class="hero">
+  <div class="eyebrow" style="color:#b8c8ff">KEEP LEARNING</div>
+  <h2>Your next step starts here.</h2>
+  <p>Continue your lessons and practise with fictional businesses.</p>
+  <button class="btn" data-go="lessons">Continue learning →</button>
  </div>
- <div class="card">
-  <h3 data-t="yourRank">Your rank</h3>
-  <strong id="rankHome">Beginner Accountant</strong>
-  <div class="progress"><div id="homeBar"></div></div>
-  <p class="muted small" id="rankText"></p>
+ <div class="grid stats">
+  <div class="card"><div class="stat-label">TOTAL XP</div><div class="stat-value" id="homeXp">0</div></div>
+  <div class="card"><div class="stat-label">LESSONS</div><div class="stat-value" id="homeLessons">0/8</div></div>
+  <div class="card"><div class="stat-label">CLIENTS</div><div class="stat-value" id="homeClients">0</div></div>
  </div>
- <div class="grid">
-  <div class="card"><h3 data-t="learnCard">📚 Lessons</h3><p class="muted small" data-t="learnDesc">Learn accounting fundamentals.</p><a class="btn" href="#lessons" data-t="openLessons">Open lessons</a></div>
-  <div class="card"><h3 data-t="clientCard">🏢 Clients</h3><p class="muted small" data-t="clientDesc">Explore fictional businesses.</p><a class="btn" href="#clients" data-t="viewClients">View clients</a></div>
-  <div class="card"><h3 data-t="bookCard">📒 Bookkeeping</h3><p class="muted small" data-t="bookDesc">Practise debit and credit.</p><a class="btn" href="#books" data-t="startPractice">Start practising</a></div>
-  <div class="card"><h3 data-t="progressCard">🏆 Progress</h3><p class="muted small" data-t="progressDesc">Check your achievements.</p><a class="btn" href="#progress" data-t="viewProgress">View progress</a></div>
+ <div class="grid split">
+  <div class="card">
+   <div class="section"><h2>Learning progress</h2><span id="homePercent" class="small muted">0%</span></div>
+   <div class="bar"><span id="homeBar" style="width:0"></span></div>
+   <div class="section"><h2>Up next</h2></div>
+   <div class="row"><div class="icon">📘</div><div class="row-main"><strong id="nextLesson">Bookkeeping basics</strong><small>Recommended lesson</small></div><button class="btn secondary" data-go="lessons">Open</button></div>
+  </div>
+  <div class="card">
+   <h2>Quick actions</h2>
+   <div class="row"><div class="icon">＋</div><div class="row-main"><strong>Add a client</strong><small>Create a practice business</small></div><button class="btn secondary" data-action="generate">Create</button></div>
+   <div class="row"><div class="icon">▦</div><div class="row-main"><strong>Try an exercise</strong><small>Debit and credit practice</small></div><button class="btn secondary" data-go="practice">Start</button></div>
+  </div>
  </div>
- <div class="notice" data-t="disclaimer">Educational simulator only. All companies and transactions are fictional.</div>
 </section>
 
 <section class="page" id="lessons">
- <h2 data-t="lessonTitle">Accounting lessons</h2>
- <p class="muted" data-t="lessonIntro">Answer each question to earn 10 XP.</p>
- <div id="lessonList"></div>
+ <div class="eyebrow">LEARNING PATH</div><h1>Lessons</h1><p class="sub">Short lessons to build your bookkeeping knowledge.</p>
+ <div class="grid cards" id="lessonList"></div>
 </section>
 
 <section class="page" id="clients">
- <h2 data-t="clientTitle">Fictional clients</h2>
- <p class="muted" data-t="clientIntro">Generate imaginary businesses to practise reviewing their finances.</p>
- <button class="btn" onclick="generateClient()" data-t="generateClient">+ Generate client</button>
- <div id="clientList"></div>
+ <div class="eyebrow">PRACTICE WORKSPACE</div>
+ <div class="section"><h1>Clients</h1><button class="btn" data-action="generate">＋ Generate</button></div>
+ <p class="sub">Work with fictional businesses and their records.</p>
+ <div class="grid cards" id="clientList"></div>
 </section>
 
-<section class="page" id="books">
- <h2 data-t="bookTitle">Bookkeeping practice</h2>
- <p class="muted" data-t="bookIntro">Choose the correct debit and credit accounts.</p>
- <div class="notice" data-t="balanceNotice">Total debits must equal total credits.</div>
+<section class="page" id="practice">
+ <div class="eyebrow">HANDS-ON LEARNING</div><h1>Bookkeeping practice</h1>
+ <p class="sub">Choose the correct account for each transaction.</p>
  <div id="taskList"></div>
 </section>
 
 <section class="page" id="progress">
- <h2 data-t="progressTitle">Your progress</h2>
- <div class="card">
-  <h3 id="rankProgress">Beginner Accountant</h3>
-  <strong><span id="xpProgress">0</span> XP</strong>
-  <div class="progress"><div id="progressBar"></div></div>
-  <p class="muted small" id="nextRank"></p>
+ <div class="eyebrow">YOUR JOURNEY</div><h1>Progress</h1><p class="sub">Your learning activity at a glance.</p>
+ <div class="grid stats">
+  <div class="card"><div class="stat-label">TOTAL XP</div><div class="stat-value" id="progressXp">0</div></div>
+  <div class="card"><div class="stat-label">LESSONS</div><div class="stat-value" id="progressLessons">0/8</div></div>
+  <div class="card"><div class="stat-label">EXERCISES</div><div class="stat-value" id="progressTasks">0/6</div></div>
  </div>
- <div class="card"><h3 data-t="achievements">Achievements</h3><div id="achievementList"></div></div>
+ <div class="card">
+  <div class="section"><h2>Your level</h2><span class="tag" id="rankName">Starter</span></div>
+  <div class="bar"><span id="rankBar" style="width:0"></span></div>
+  <p class="small muted" id="rankHint"></p>
+  <div class="section"><h2>Achievements</h2></div>
+  <div id="achievements"></div>
+ </div>
 </section>
 
 <section class="page" id="settings">
- <h2 data-t="settingsTitle">Settings</h2>
+ <div class="eyebrow">PREFERENCES</div><h1>Settings</h1><p class="sub">Manage your app and saved data.</p>
  <div class="card">
-  <h3 data-t="languageTitle">Language / Lingua</h3>
-  <p class="muted small" data-t="languageDesc">Choose your preferred app language.</p>
-  <div class="language-buttons">
-   <button class="btn secondary" id="langEN" onclick="setLanguage('en')">🇬🇧 English</button>
-   <button class="btn secondary" id="langIT" onclick="setLanguage('it')">🇮🇹 Italiano</button>
-  </div>
+  <div class="setting"><strong>Display name</strong><input class="field" id="nameInput" maxlength="24" placeholder="Your name"></div>
+  <div class="setting"><strong>Language</strong><select class="field" id="languageSelect"><option value="en">English</option><option value="it">Italiano</option></select></div>
  </div>
- <div class="card">
-  <h3 data-t="profileTitle">Trainee profile</h3>
-  <label for="nameInput" data-t="displayName">Display name</label>
-  <input id="nameInput" maxlength="24" placeholder="Your name">
-  <button class="btn" onclick="saveName()" data-t="saveName">Save name</button>
- </div>
- <div class="card">
-  <h3 data-t="backupTitle">Progress backup</h3>
-  <p class="muted small" data-t="backupDesc">Export your progress or import a previous backup.</p>
-  <button class="btn" onclick="exportData()" data-t="export">Export progress</button>
-  <label for="importInput" data-t="import">Import progress file</label>
-  <input id="importInput" type="file" accept="application/json" onchange="importData(event)">
- </div>
- <div class="card">
-  <h3 data-t="resetTitle">Reset</h3>
-  <p class="muted small" data-t="resetDesc">Delete all locally saved progress.</p>
-  <button class="btn secondary" onclick="resetData()" data-t="resetButton">Reset all progress</button>
+ <div class="card" style="margin-top:14px">
+  <h2>Your data</h2><p class="small muted">Your progress is saved on this device.</p>
+  <button class="btn secondary" id="exportBtn">Export backup</button>
+  <button class="btn secondary" id="importBtn">Import backup</button>
+  <input type="file" id="importFile" accept="application/json" hidden>
+  <button class="btn danger" id="resetBtn">Reset progress</button>
  </div>
 </section>
 </main>
-<footer data-t="footer">Ledger Academy · Learning simulator · EUR (€)</footer>
 </div>
-
+<nav class="mobile">
+ <button class="active" data-page="home">⌂<br>Home</button>
+ <button data-page="lessons">▤<br>Lessons</button>
+ <button data-page="clients">♙<br>Clients</button>
+ <button data-page="practice">▦<br>Practice</button>
+ <button data-page="progress">↗<br>Progress</button>
+</nav>
+<div class="toast" id="toast"></div>
+</div>
 <script>
-const KEY="ledgerAcademy_v5";
-const OLD_KEY="ledgerAcademy_v4";
-const defaults={xp:0,lessons:[],tasks:[],clients:[],name:"Trainee",language:"en"};
-
-function loadData(){
- try{
-  const current=localStorage.getItem(KEY);
-  const old=localStorage.getItem(OLD_KEY);
-  const saved=JSON.parse(current||old||"{}");
-  return {...defaults,...saved,
-   lessons:Array.isArray(saved.lessons)?saved.lessons:[],
-   tasks:Array.isArray(saved.tasks)?saved.tasks:[],
-   clients:Array.isArray(saved.clients)?saved.clients:[],
-   language:["en","it"].includes(saved.language)?saved.language:"en"
-  };
- }catch(e){return {...defaults}}
-}
-let data=loadData();
-
-const words={
-en:{
-tagline:"Your bookkeeping training ground",navHome:"Overview",navLessons:"Lessons",navClients:"Clients",navBooks:"Bookkeeping",navProgress:"Progress",navSettings:"Settings",
-homeIntro:"Learn accounting, practise with fictional clients, and build your skills.",totalXP:"Total XP",lessonsDone:"Lessons completed",tasksDone:"Tasks completed",yourRank:"Your rank",
-learnCard:"📚 Lessons",learnDesc:"Learn accounting fundamentals.",openLessons:"Open lessons",clientCard:"🏢 Clients",clientDesc:"Explore fictional businesses.",viewClients:"View clients",bookCard:"📒 Bookkeeping",bookDesc:"Practise debit and credit.",startPractice:"Start practising",progressCard:"🏆 Progress",progressDesc:"Check your achievements.",viewProgress:"View progress",disclaimer:"Educational simulator only. All companies and transactions are fictional.",
-lessonTitle:"Accounting lessons",lessonIntro:"Answer each question to earn 10 XP.",clientTitle:"Fictional clients",clientIntro:"Generate imaginary businesses to practise reviewing their finances.",generateClient:"+ Generate client",
-bookTitle:"Bookkeeping practice",bookIntro:"Choose the correct debit and credit accounts.",balanceNotice:"Total debits must equal total credits.",progressTitle:"Your progress",achievements:"Achievements",settingsTitle:"Settings",languageTitle:"Language / Lingua",languageDesc:"Choose your preferred app language.",
-profileTitle:"Trainee profile",displayName:"Display name",saveName:"Save name",backupTitle:"Progress backup",backupDesc:"Export your progress to transfer it to another device, or import a previous backup.",export:"Export progress",import:"Import progress file",resetTitle:"Reset",resetDesc:"Delete all locally saved progress.",resetButton:"Reset all progress",footer:"Ledger Academy · Learning simulator · EUR (€)",
-welcome:"Welcome",untilRank:"XP until your next rank.",highestRank:"You have reached the highest current rank!",choose:"Choose...",chooseDebit:"Choose debit account...",chooseCredit:"Choose credit account...",check:"Check answer",checkTask:"Check transaction",completed:"Completed ✓",fictional:"Fictional client",revenue:"Revenue",expenses:"Expenses",invoices:"Invoices",difference:"Difference",delete:"Delete client",noClients:"No clients yet. Generate your first fictional client!",correct:"Correct!",tryAgain:"Not quite. Try again.",chooseAnswer:"Choose an answer first.",chooseBoth:"Choose both accounts.",taskCorrect:"Correct! The transaction is recorded properly. +10 XP",taskWrong:"Not quite. Check the transaction again.",nameSaved:"Name saved!",enterName:"Enter a name first.",imported:"Progress imported!",invalidFile:"Invalid progress file.",resetConfirm:"Delete all saved progress?",firstLesson:"First lesson",fiveLessons:"Five lessons",allLessons:"All lessons",firstTask:"First practice task",allTasks:"All practice tasks",firstClient:"First client",hundredXP:"100 XP",amount:"Amount",debit:"Debit account",credit:"Credit account",clientType:"Business type"
-},
-it:{
-tagline:"La tua palestra di contabilità",navHome:"Panoramica",navLessons:"Lezioni",navClients:"Clienti",navBooks:"Contabilità",navProgress:"Progressi",navSettings:"Impostazioni",
-homeIntro:"Impara la contabilità, esercitati con clienti fittizi e sviluppa le tue competenze.",totalXP:"XP totali",lessonsDone:"Lezioni completate",tasksDone:"Esercizi completati",yourRank:"Il tuo livello",
-learnCard:"📚 Lezioni",learnDesc:"Impara le basi della contabilità.",openLessons:"Apri le lezioni",clientCard:"🏢 Clienti",clientDesc:"Esplora aziende fittizie.",viewClients:"Vedi i clienti",bookCard:"📒 Contabilità",bookDesc:"Esercitati con dare e avere.",startPractice:"Inizia a esercitarti",progressCard:"🏆 Progressi",progressDesc:"Controlla i tuoi traguardi.",viewProgress:"Vedi i progressi",disclaimer:"Solo simulatore didattico. Tutte le aziende e le operazioni sono fittizie.",
-lessonTitle:"Lezioni di contabilità",lessonIntro:"Rispondi alle domande per guadagnare 10 XP.",clientTitle:"Clienti fittizi",clientIntro:"Genera aziende immaginarie per esercitarti ad analizzare i loro conti.",generateClient:"+ Genera cliente",
-bookTitle:"Esercitazione contabile",bookIntro:"Scegli i conti corretti in dare e avere.",balanceNotice:"Il totale in dare deve essere uguale al totale in avere.",progressTitle:"I tuoi progressi",achievements:"Traguardi",settingsTitle:"Impostazioni",languageTitle:"Lingua / Language",languageDesc:"Scegli la lingua dell'app.",
-profileTitle:"Profilo tirocinante",displayName:"Nome visualizzato",saveName:"Salva nome",backupTitle:"Backup dei progressi",backupDesc:"Esporta i progressi per trasferirli su un altro dispositivo oppure importa un backup precedente.",export:"Esporta progressi",import:"Importa file dei progressi",resetTitle:"Ripristino",resetDesc:"Elimina tutti i progressi salvati localmente.",resetButton:"Azzera tutti i progressi",footer:"Ledger Academy · Simulatore didattico · EUR (€)",
-welcome:"Benvenuto",untilRank:"XP per raggiungere il livello successivo.",highestRank:"Hai raggiunto il livello massimo attuale!",choose:"Scegli...",chooseDebit:"Scegli conto in dare...",chooseCredit:"Scegli conto in avere...",check:"Controlla risposta",checkTask:"Controlla registrazione",completed:"Completato ✓",fictional:"Cliente fittizio",revenue:"Ricavi",expenses:"Costi",invoices:"Fatture",difference:"Differenza",delete:"Elimina cliente",noClients:"Nessun cliente. Genera il tuo primo cliente fittizio!",correct:"Corretto!",tryAgain:"Non proprio. Riprova.",chooseAnswer:"Scegli prima una risposta.",chooseBoth:"Scegli entrambi i conti.",taskCorrect:"Corretto! La registrazione è giusta. +10 XP",taskWrong:"Non proprio. Ricontrolla l'operazione.",nameSaved:"Nome salvato!",enterName:"Inserisci prima un nome.",imported:"Progressi importati!",invalidFile:"File dei progressi non valido.",resetConfirm:"Eliminare tutti i progressi salvati?",firstLesson:"Prima lezione",fiveLessons:"Cinque lezioni",allLessons:"Tutte le lezioni",firstTask:"Primo esercizio",allTasks:"Tutti gli esercizi",firstClient:"Primo cliente",hundredXP:"100 XP",amount:"Importo",debit:"Conto in dare",credit:"Conto in avere",clientType:"Tipo di attività"
-}};
-
-const lessons={
-en:[
-["What is bookkeeping?","Bookkeeping records a business's financial transactions.","What is its main purpose?",["Record financial transactions","Design advertisements","Hire employees"],0,"Bookkeeping records financial activity."],
-["Assets","Assets are resources a business owns or controls.","Which is an asset?",["Rent expense","Cash in the bank","Sales revenue"],1,"Cash in the bank is an asset."],
-["Liabilities","Liabilities are amounts a business owes.","An unpaid supplier invoice is...",["An asset","Revenue","A liability"],2,"An unpaid supplier invoice is a liability."],
-["Revenue","Revenue is money earned from normal business activities.","A shop sells a product. It earns...",["Revenue","A liability","An expense"],0,"Sales generate revenue."],
-["Expenses","Expenses are costs of running a business.","Which is an expense?",["Owner capital","Office rent","Bank balance"],1,"Office rent is an expense."],
-["Debit and credit","Double-entry bookkeeping records transactions in at least two accounts.","Total debits must...",["Be higher","Be lower","Equal total credits"],2,"Debits and credits must balance."],
-["Invoices","An invoice documents a sale or purchase.","A sales invoice documents...",["A sale to a customer","A staff holiday","A company logo"],0,"A sales invoice documents a sale."],
-["Accounts receivable","Accounts receivable is money customers owe the business.","An unpaid customer invoice is...",["Accounts payable","Accounts receivable","Owner capital"],1,"Accounts receivable is money customers owe."]
-],
-it:[
-["Cos'è la contabilità?","La contabilità registra le operazioni finanziarie di un'azienda.","Qual è il suo scopo principale?",["Registrare le operazioni finanziarie","Creare pubblicità","Assumere dipendenti"],0,"La contabilità registra le attività finanziarie."],
-["Attività","Le attività sono risorse possedute o controllate da un'azienda.","Quale di questi è un'attività?",["Costo dell'affitto","Denaro in banca","Ricavi di vendita"],1,"Il denaro in banca è un'attività."],
-["Passività","Le passività sono importi che un'azienda deve pagare.","Una fattura del fornitore non pagata è...",["Un'attività","Un ricavo","Una passività"],2,"Una fattura non pagata è una passività."],
-["Ricavi","I ricavi sono i soldi guadagnati dalle normali attività aziendali.","Un negozio vende un prodotto. Ottiene...",["Ricavi","Una passività","Un costo"],0,"Le vendite generano ricavi."],
-["Costi","I costi sono le spese sostenute per gestire un'azienda.","Quale di questi è un costo?",["Capitale del titolare","Affitto dell'ufficio","Saldo bancario"],1,"L'affitto dell'ufficio è un costo."],
-["Dare e avere","La partita doppia registra ogni operazione in almeno due conti.","Il totale in dare deve...",["Essere maggiore","Essere minore","Essere uguale al totale in avere"],2,"Dare e avere devono essere uguali."],
-["Fatture","Una fattura documenta una vendita o un acquisto.","Una fattura di vendita documenta...",["Una vendita a un cliente","Una vacanza del personale","Un logo aziendale"],0,"Una fattura di vendita documenta una vendita."],
-["Crediti verso clienti","I crediti verso clienti sono somme che i clienti devono all'azienda.","Una fattura cliente non ancora pagata è...",["Un debito verso fornitori","Un credito verso clienti","Capitale del titolare"],1,"I crediti verso clienti sono somme da incassare."]
-]};
-
-const exercises={
-en:[
-["Owner invests €2,000","The owner puts €2,000 into the business bank account.","Bank","Owner Capital",2000],
-["Pays €350 rent","The business pays rent from its bank account.","Rent Expense","Bank",350],
-["Buys €180 supplies","The business buys supplies and pays cash.","Supplies Expense","Cash",180],
-["Makes a €750 sale","The business receives cash from a sale.",
+(()=>{
+'use strict';
+const KEY='ledgerAcademy_v6';
+const defaults=()=>({xp:0,lessons:[],tasks:[],clients:[],name:'',language:'en'});
+let state=defaults();
+try{
+ const raw=localStorage.getItem(KEY)||localStorage.getItem('ledgerAcademy_v5')||localStorage.getItem('ledgerAcademy_v4');
+ if(raw)state={...defaults(),...JSON.parse(raw)};
+}catch(e){}
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const lessons=[
+ ['What is bookkeeping?','Understand what bookkeeping tracks.','Cos’è la contabilità?','Scopri cosa registra la contabilità.','What is the main purpose of bookkeeping?',['Track financial transactions','Set prices','Hire employees'],0],
+ ['Assets and liabilities','Learn what a business owns and owes.','Attività e passività','Scopri cosa possiede un’azienda e cosa deve.','Which one is an asset?',['Bank balance','Bank loan','Supplier debt'],0],
+ ['Revenue and expenses','Separate income from business costs.','Ricavi e costi','Distingui i ricavi dai costi aziendali.','A shop sells goods for €500. What is this?',['Revenue','Expense','Liability'],0],
+ ['The accounting equation','Understand assets, liabilities and equity.','Equazione contabile','Comprendi attività, passività e patrimonio netto.','Which equation is correct?',['Assets = Liabilities + Equity','Assets = Revenue - Costs','Equity = Assets + Liabilities'],0],
+ ['Debits and credits','Learn the two-sided accounting system.','Dare e avere','Impara il sistema della partita doppia.','A business pays rent in cash. Which account is debited?',['Rent expense','Cash','Sales revenue'],0],
+ ['The chart of accounts','See how accounts are organised.','Piano dei conti','Scopri come vengono organizzati i conti.','A company receives a bank loan. What increases?',['Cash and loan liability','Only revenue','Only equity'],0],
+ ['Recording transactions','Follow a transaction into the ledger.','Registrare le operazioni','Segui un’operazione fino al libro contabile.','A transaction should be recorded using…',['A source document','A guess','A verbal promise'],0],
+ ['Financial statements','Discover how reports summarise a business.','Prospetti contabili','Scopri come i prospetti riassumono un’azienda.','Which report shows assets and liabilities?',['Balance sheet','Invoice','Receipt'],0]
+];
+const tasks=[
+ ['Purchase office supplies',120,['Office supplies expense','Cash','Sales revenue'],0,'Acquisto materiale per ufficio',['Costi per materiale','Cassa','Ricavi di vendita']],
+ ['Receive cash from a customer',300,['Accounts receivable','Cash','Service revenue'],1,'Incasso da un cliente',['Crediti verso clienti','Cassa','Ricavi per servizi']],
+ ['Pay monthly rent',650,['Cash','Rent expense','Accounts payable'],1,'Pagamento dell’affitto',['Cassa','Costi per affitto','Debiti verso fornitori']],
+ ['Issue an invoice for services',900,['Accounts receivable','Cash','Rent expense'],0,'Emissione fattura per servizi',['Crediti verso clienti','Cassa','Costi per affitto']],
+ ['Pay a supplier invoice',240,['Sales revenue','Accounts payable','Equipment'],1,'Pagamento fattura fornitore',['Ricavi di vendita','Debiti verso fornitori','Attrezzature']],
+ ['Receive a bank loan',2000,['Loan payable','Cash','Utilities expense'],1,'Ricezione prestito bancario',['Debiti per prestiti','Cassa','Costi utenze']]
+];
+const tr={
+ en:{correct:'Correct! +10 XP',wrong:'Not quite. Try again.',done:'Completed',delete:'Delete',empty:'No clients yet. Generate your first fictional business.',created:'Practice client generated.',deleted:'Client deleted.',complete:'Mark complete',start:'Start lesson',review:'Review',name:'Your name',reset:'Reset all your progress and clients?',resetDone:'Progress reset.',backup:'Backup exported.',imported:'Backup imported.',revenue:'Revenue',expenses:'Expenses',invoices:'Invoices',monthly:'Monthly result',answer:'Choose the correct account:'},
+ it:{correct:'Corretto! +10 XP',wrong:'Non proprio. Riprova.',done:'Completata',delete:'Elimina',empty:'Non ci sono clienti. Genera la tua prima azienda.',created:'Cliente di prova generato.',deleted:'Cliente eliminato.',complete:'Segna come completata',start:'Inizia lezione',review:'Ripassa',name:'Il tuo nome',reset:'Vuoi azzerare progressi e clienti?',resetDone:'Progressi azzerati.',backup:'Backup esportato.',imported:'Backup importato.',revenue:'Ricavi',expenses:'Costi',invoices:'Fatture',monthly:'Risultato mensile',answer:'Scegli il conto corretto:'}
+};
+const t=k=>tr[state.language]?.[k]||tr.en[k]||k;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function save(){localStorage.setItem(KEY,JSON.stringify(state));updateHeader()}
+function toast(s){const el=$('#toast');el.textContent=s;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),2200)}
+function rank(){const levels=[[0,'Starter'],[50,'Bookkeeping Clerk'],[120,'Junior Specialist'],[220,'Bookkeeping Analyst'],[350,'Finance Expert']];let r=levels[0],next=50;for(let i=0;i<levels.length;i++){if(state.xp>=levels[i][0])r=levels[i];if(state.xp<levels[i][0]){next=levels[i][0];break}next=levels[i][0]+100}return{name:r[1],min:r[0],next}}
+function updateHeader(){$('#rankPill').textContent=rank().name+' · '+state.xp+' XP';$('#welcomeName').textContent=state.name?' , '+state.name:''}
+function go(id){$$('.page').forEach(p=>p.classList.toggle('active',p.id===id));$$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='lessons')renderLessons();if(id==='clients')renderClients();if(id==='practice')renderTasks();if(id==='progress')renderProgress()}
+function renderHome(){let n=state.lessons.length,p=Math.round(n/8*100);$('#homeXp').textContent=state.xp;$('#homeLessons').textContent=n+'/8';$('#homeClients').textContent=state.clients.length;$('#homePercent').textContent=p+'%';$('#homeBar').style.width=p+'%';let next=lessons.findIndex((l,i)=>!state.lessons.includes(i+1));$('#nextLesson').textContent=next<0?'All lessons completed':lessonTitle(next)}
+function lessonTitle(i){return state.language==='it'?lessons[i][2]:lessons[i][0]}
+function renderLessons(){$('#lessonList').innerHTML=lessons.map((l,i)=>{let done=state.lessons.includes(i+1);return `<article class="card lesson"><div class="lesson-head"><span class="tag">LESSON ${String(i+1).padStart(2,'0')}</span><span class="tag ${done?'done':''}">${done?'✓ '+t('done'):'10 XP'}</span></div><h3>${esc(lessonTitle(i))}</h3><p>${esc(state.language==='it'?l[3]:l[1])}</p><button class="btn ${done?'secondary':''}" data-lesson="${i}" ${done?'disabled':''}>${done?t('review'):t('start')}</button></article>`}).join('')}
+function showLesson(i){let l=lessons[i],opts=l[5],modal=document.createElement('div');modal.id='lessonModal';modal.style='position:fixed;inset:0;background:#17203388;display:grid;place-items:center;padding:20px;z-index:10';modal.innerHTML=`<div class="card" style="width:min(440px,100%);max-height:85vh;overflow:auto"><div class="eyebrow">LESSON ${i+1}</div><h2>${esc(lessonTitle(i))}</h2><p class="small muted">${esc(state.language==='it'?l[3]:l[1])}</p><h3 style="margin-top:20px">${esc(l[4])}</h3><div>${opts.map((o,j)=>`<button class="choice" data-answer="${j}" data-id="${i}">${esc(state.language==='it'?['Registra le operazioni finanziarie','Stabilisce i prezzi','Assume dipendenti'][j]||o:o)}</button>`).join('')}</div><div id="lessonFeedback"></div><button class="btn secondary" style="margin-top:15px" data-close>Close</button></div>`;document.body.append(modal)}
+function completeLesson(i){if(!state.lessons.includes(i+1)){state.lessons.push(i+1);state.xp+=10;save()}renderLessons();renderHome();renderProgress()}
+function renderClients(){let clients=state.clients;if(!clients.length){$('#clientList').innerHTML=`<div class="card muted">${t('empty')}</div>`;return}$('#clientList').innerHTML=clients.map(c=>`<article class="card client"><div class="lesson-head"><span class="tag">${esc(c.type)}</span><button class="btn danger" data-delete="${esc(c.id)}">${t('delete')}</button></div><h3 style="margin-top:12px">${esc(c.name)}</h3><p>${esc(c.city)}</p><div class="client-meta"><div><small>${t('revenue')}</small><strong>€${Number(c.revenue).toLocaleString('en-IE')}</strong></div><div><small>${t('expenses')}</small><strong>€${Number(c.expenses).toLocaleString('en-IE')}</strong></div><div><small>${t('invoices')}</small><strong>${c.invoices}</strong></div><div><small>${t('monthly')}</small><strong>€${(c.revenue-c.expenses).toLocaleString('en-IE')}</strong></div></div></article>`).join('')}
+function generateClient(){let names=['Northstar Studio','Olive & Oak Café','Bluebird Repairs','Mosaic Design','Pinecone Books','Riverstone Market','Brightline Media','Cornerstone Bakery'],types=['Creative studio','Café','Repa
