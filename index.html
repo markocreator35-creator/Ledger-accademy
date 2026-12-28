@@ -2,654 +2,284 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101827">
-  <meta name="description" content="Learn bookkeeping by practising with fictional clients.">
-  <title>Ledger Academy</title>
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <style>
-    :root {
-      --bg: #0b1220;
-      --panel: #141f30;
-      --panel2: #1b293d;
-      --text: #edf3fc;
-      --muted: #9aabc1;
-      --accent: #69a7ff;
-      --green: #55d6a0;
-      --red: #ff7777;
-      --border: #293950;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
-
-    button, input, select { font: inherit; }
-
-    .app {
-      width: min(100%, 1000px);
-      margin: auto;
-      padding: 22px 16px 100px;
-    }
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-    }
-
-    .logo {
-      width: 42px;
-      height: 42px;
-      border-radius: 13px;
-      display: grid;
-      place-items: center;
-      background: var(--accent);
-      color: #071326;
-      font-weight: 900;
-      font-size: 21px;
-    }
-
-    h1 { font-size: 21px; margin: 0; }
-    h2 { font-size: 22px; margin: 0 0 7px; }
-    h3 { font-size: 16px; margin: 0 0 8px; }
-    p { line-height: 1.55; }
-    .muted { color: var(--muted); }
-    .small { font-size: 13px; }
-
-    .top-xp {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      padding: 9px 13px;
-      border-radius: 12px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .intro { margin-bottom: 22px; }
-    .intro p { margin: 5px 0 0; color: var(--muted); }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin: 18px 0 24px;
-    }
-
-    .stat, .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-    }
-
-    .stat strong {
-      display: block;
-      font-size: 23px;
-      margin-top: 5px;
-    }
-
-    .stat span { color: var(--muted); font-size: 12px; }
-
-    .tabs {
-      display: flex;
-      gap: 7px;
-      overflow-x: auto;
-      padding: 5px 0 12px;
-      margin-bottom: 18px;
-      scrollbar-width: thin;
-    }
-
-    .tab {
-      border: 1px solid var(--border);
-      background: var(--panel);
-      color: var(--muted);
-      padding: 10px 14px;
-      border-radius: 11px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .tab.active {
-      color: #071326;
-      background: var(--accent);
-      border-color: var(--accent);
-      font-weight: 800;
-    }
-
-    .page { display: none; }
-    .page.active { display: block; }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 13px;
-    }
-
-    .card { margin-bottom: 13px; }
-    .card p { margin: 6px 0; }
-    .card .muted { color: var(--muted); }
-
-    .btn {
-      border: 0;
-      border-radius: 10px;
-      padding: 11px 15px;
-      background: var(--accent);
-      color: #071326;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .btn.secondary {
-      background: var(--panel2);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn.green { background: var(--green); }
-    .btn:disabled { opacity: .45; cursor: not-allowed; }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 9px;
-      margin-top: 13px;
-    }
-
-    .lesson, .client, .task {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 15px;
-      margin-bottom: 11px;
-    }
-
-    .lesson-head, .client-head {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .pill {
-      display: inline-block;
-      padding: 5px 9px;
-      border-radius: 20px;
-      background: var(--panel2);
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .pill.done { color: var(--green); }
-
-    .progress-track {
-      height: 9px;
-      border-radius: 20px;
-      background: var(--panel2);
-      overflow: hidden;
-      margin: 10px 0;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0;
-      background: var(--green);
-      transition: width .2s;
-    }
-
-    .field { margin: 12px 0; }
-
-    label {
-      display: block;
-      color: var(--muted);
-      font-size: 13px;
-      margin-bottom: 6px;
-    }
-
-    input, select {
-      width: 100%;
-      padding: 12px;
-      color: var(--text);
-      background: #0c1727;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      outline: none;
-    }
-
-    input:focus, select:focus { border-color: var(--accent); }
-
-    .feedback {
-      margin-top: 12px;
-      padding: 11px;
-      border-radius: 10px;
-      background: var(--panel2);
-      display: none;
-      line-height: 1.5;
-    }
-
-    .feedback.show { display: block; }
-    .feedback.good { color: var(--green); }
-    .feedback.bad { color: var(--red); }
-
-    .entry {
-      display: grid;
-      grid-template-columns: 1fr 100px 100px;
-      gap: 8px;
-      align-items: center;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .entry:last-child { border-bottom: 0; }
-    .entry strong { font-size: 13px; }
-    .entry span { text-align: right; font-size: 13px; }
-
-    .notice {
-      background: #182b3c;
-      border: 1px solid #2b4b68;
-      border-radius: 12px;
-      padding: 13px;
-      color: #c9def5;
-      font-size: 13px;
-      line-height: 1.5;
-    }
-
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 12px;
-      margin-top: 35px;
-    }
-
-    @media (max-width: 600px) {
-      .app { padding: 17px 13px 95px; }
-      .grid { grid-template-columns: 1fr; }
-      .stats { gap: 7px; }
-      .stat { padding: 12px; }
-      .stat strong { font-size: 19px; }
-      .entry { grid-template-columns: 1fr 75px 75px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Ledger Academy</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<style>
+:root{--bg:#0b1220;--panel:#141f30;--panel2:#1b293d;--text:#edf3fc;--muted:#9aabc1;--blue:#69a7ff;--green:#55d6a0;--border:#293950}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,Arial,sans-serif}
+.app{max-width:950px;margin:auto;padding:20px 15px 70px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:25px}
+h1{font-size:21px;margin:0}h2{font-size:22px;margin:0 0 8px}h3{font-size:16px;margin:0 0 8px}
+p{line-height:1.5}.muted{color:var(--muted)}.small{font-size:13px}
+.logo{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--blue);color:#071326;font-weight:900;margin-right:9px}
+.xp{padding:10px 13px;border:1px solid var(--border);background:var(--panel);border-radius:12px}
+nav{display:flex;gap:7px;overflow-x:auto;padding:5px 0 15px;margin-bottom:15px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--muted);background:var(--panel);border:1px solid var(--border);padding:10px 14px;border-radius:11px}
+nav a:focus,nav a:hover{background:var(--blue);color:#071326}
+.page{display:none}
+#home{display:block}
+.page:target{display:block}
+body:has(.page:target) #home:not(:target){display:none}
+.card,.lesson,.task,.client{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:16px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.stat{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:13px}
+.stat strong{display:block;font-size:22px;margin-top:5px}
+.stat span{font-size:12px;color:var(--muted)}
+.btn{display:inline-block;border:0;border-radius:10px;padding:11px 15px;background:var(--blue);color:#071326;font-weight:800;cursor:pointer;text-decoration:none}
+.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--border)}
+input,select{width:100%;padding:12px;background:#0c1727;border:1px solid var(--border);border-radius:10px;color:var(--text);margin:5px 0 12px}
+label{display:block;color:var(--muted);font-size:13px}
+.pill{font-size:12px;color:var(--green)}
+.feedback{padding:10px;margin-top:10px;background:var(--panel2);border-radius:9px;display:none}
+.feedback.show{display:block}
+.progress{height:9px;background:var(--panel2);border-radius:10px;overflow:hidden;margin:10px 0}
+.progress div{height:100%;background:var(--green);width:0}
+.notice{padding:13px;background:#182b3c;border:1px solid #2b4b68;border-radius:12px;color:#c9def5;font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:30px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.app{padding:16px 12px}.stats{gap:6px}.stat{padding:10px}.stat strong{font-size:19px}}
+</style>
 </head>
-
 <body>
 <div class="app">
-  <header>
-    <div class="brand">
-      <div class="logo">L</div>
-      <div>
-        <h1>Ledger Academy</h1>
-        <div class="muted small">Your bookkeeping training ground</div>
-      </div>
-    </div>
-    <div class="top-xp"><span id="headerXP">0</span> XP</div>
-  </header>
+<header>
+  <div><span class="logo">L</span><strong>Ledger Academy</strong><div class="muted small">Your bookkeeping training ground</div></div>
+  <div class="xp"><span id="xpTop">0</span> XP</div>
+</header>
 
-  <div class="intro">
-    <h2 id="welcomeTitle">Welcome, trainee.</h2>
-    <p>Learn accounting, practise with clients, and build your skills.</p>
-  </div>
+<nav>
+  <a href="#home">Overview</a>
+  <a href="#lessons">Lessons</a>
+  <a href="#clients">Clients</a>
+  <a href="#books">Bookkeeping</a>
+  <a href="#progress">Progress</a>
+  <a href="#settings">Settings</a>
+</nav>
 
-  <nav class="tabs" aria-label="Main navigation">
-    <button class="tab active" data-tab="home">Overview</button>
-    <button class="tab" data-tab="lessons">Lessons</button>
-    <button class="tab" data-tab="clients">Clients</button>
-    <button class="tab" data-tab="books">Bookkeeping</button>
-    <button class="tab" data-tab="progress">Progress</button>
-    <button class="tab" data-tab="settings">Settings</button>
-  </nav>
+<main>
+<section class="page" id="home">
+<h2 id="welcome">Welcome, trainee.</h2>
+<p class="muted">Learn accounting, practise with fictional clients, and build your skills.</p>
+<div class="stats">
+  <div class="stat"><span>Total XP</span><strong id="xpHome">0</strong></div>
+  <div class="stat"><span>Lessons completed</span><strong id="lessonCount">0/8</strong></div>
+  <div class="stat"><span>Tasks completed</span><strong id="taskCount">0/6</strong></div>
+</div>
+<div class="card">
+  <h3>Your rank</h3><strong id="rankHome">Beginner Accountant</strong>
+  <div class="progress"><div id="homeBar"></div></div>
+  <p class="muted small" id="rankText">Keep learning to earn your next rank.</p>
+</div>
+<div class="grid">
+  <div class="card"><h3>📚 Lessons</h3><p class="muted small">Learn accounting fundamentals.</p><a class="btn" href="#lessons">Open lessons</a></div>
+  <div class="card"><h3>🏢 Clients</h3><p class="muted small">Explore fictional businesses.</p><a class="btn" href="#clients">View clients</a></div>
+  <div class="card"><h3>📒 Bookkeeping</h3><p class="muted small">Practise debit and credit.</p><a class="btn" href="#books">Start practising</a></div>
+  <div class="card"><h3>🏆 Progress</h3><p class="muted small">Check your achievements.</p><a class="btn" href="#progress">View progress</a></div>
+</div>
+<div class="notice">Educational simulator only. All companies and transactions are fictional.</div>
+</section>
 
-  <main>
-    <section class="page active" id="home">
-      <h2>Your dashboard</h2>
-      <p class="muted">Keep learning. Every exercise makes you better.</p>
+<section class="page" id="lessons">
+<h2>Accounting lessons</h2>
+<p class="muted">Answer each question to earn 10 XP.</p>
+<div id="lessonList">
+  <div class="lesson"><h3>1. What is bookkeeping?</h3><p>Bookkeeping records a business's financial transactions.</p><label for="q0">What is its main purpose?</label><select id="q0"><option value="">Choose...</option><option value="0">Record financial transactions</option><option value="1">Design advertisements</option><option value="2">Hire employees</option></select><button class="btn" onclick="answerLesson(0)">Check answer</button><div class="feedback" id="f0"></div></div>
+  <div class="lesson"><h3>2. Assets</h3><p>Assets are resources a business owns or controls.</p><label for="q1">Which is an asset?</label><select id="q1"><option value="">Choose...</option><option value="0">Rent expense</option><option value="1">Cash in the bank</option><option value="2">Sales revenue</option></select><button class="btn" onclick="answerLesson(1)">Check answer</button><div class="feedback" id="f1"></div></div>
+  <div class="lesson"><h3>3. Liabilities</h3><p>Liabilities are amounts a business owes.</p><label for="q2">An unpaid supplier invoice is...</label><select id="q2"><option value="">Choose...</option><option value="0">An asset</option><option value="1">Revenue</option><option value="2">A liability</option></select><button class="btn" onclick="answerLesson(2)">Check answer</button><div class="feedback" id="f2"></div></div>
+  <div class="lesson"><h3>4. Revenue</h3><p>Revenue is money earned from normal business activities.</p><label for="q3">A shop sells a product. It earns...</label><select id="q3"><option value="">Choose...</option><option value="0">Revenue</option><option value="1">A liability</option><option value="2">An expense</option></select><button class="btn" onclick="answerLesson(3)">Check answer</button><div class="feedback" id="f3"></div></div>
+  <div class="lesson"><h3>5. Expenses</h3><p>Expenses are costs of running a business.</p><label for="q4">Which is an expense?</label><select id="q4"><option value="">Choose...</option><option value="0">Owner capital</option><option value="1">Office rent</option><option value="2">Bank balance</option></select><button class="btn" onclick="answerLesson(4)">Check answer</button><div class="feedback" id="f4"></div></div>
+  <div class="lesson"><h3>6. Debit and credit</h3><p>Double-entry bookkeeping records transactions in at least two accounts.</p><label for="q5">Total debits must...</label><select id="q5"><option value="">Choose...</option><option value="0">Be higher</option><option value="1">Be lower</option><option value="2">Equal total credits</option></select><button class="btn" onclick="answerLesson(5)">Check answer</button><div class="feedback" id="f5"></div></div>
+  <div class="lesson"><h3>7. Invoices</h3><p>An invoice documents a sale or purchase.</p><label for="q6">A sales invoice documents...</label><select id="q6"><option value="">Choose...</option><option value="0">A sale to a customer</option><option value="1">A staff holiday</option><option value="2">A company logo</option></select><button class="btn" onclick="answerLesson(6)">Check answer</button><div class="feedback" id="f6"></div></div>
+  <div class="lesson"><h3>8. Accounts receivable</h3><p>Accounts receivable is money customers owe the business.</p><label for="q7">An unpaid customer invoice is...</label><select id="q7"><option value="">Choose...</option><option value="0">Accounts payable</option><option value="1">Accounts receivable</option><option value="2">Owner capital</option></select><button class="btn" onclick="answerLesson(7)">Check answer</button><div class="feedback" id="f7"></div></div>
+</div>
+</section>
 
-      <div class="stats">
-        <div class="stat"><span>Total XP</span><strong id="homeXP">0</strong></div>
-        <div class="stat"><span>Lessons completed</span><strong id="homeLessons">0/8</strong></div>
-        <div class="stat"><span>Tasks completed</span><strong id="homeTasks">0/6</strong></div>
-      </div>
+<section class="page" id="clients">
+<h2>Fictional clients</h2>
+<p class="muted">Generate imaginary businesses to practise reviewing their finances.</p>
+<button class="btn" onclick="generateClient()">+ Generate client</button>
+<div id="clientList"></div>
+</section>
 
-      <div class="card">
-        <h3>Your current rank</h3>
-        <strong id="homeRank">Beginner Accountant</strong>
-        <div class="progress-track"><div class="progress-fill" id="homeProgress"></div></div>
-        <p class="muted small" id="rankProgress">Keep going to earn your next rank.</p>
-      </div>
+<section class="page" id="books">
+<h2>Bookkeeping practice</h2>
+<p class="muted">Choose the correct debit and credit accounts.</p>
+<div class="notice">For these exercises, total debits must equal total credits.</div>
+<div id="taskList"></div>
+</section>
 
-      <div class="grid">
-        <div class="card">
-          <h3>📚 Learn</h3>
-          <p class="muted small">Understand the basics of bookkeeping and accounting.</p>
-          <button class="btn" onclick="showTab('lessons')">Open lessons</button>
-        </div>
-        <div class="card">
-          <h3>🏢 Clients</h3>
-          <p class="muted small">Meet fictional businesses and explore their records.</p>
-          <button class="btn" onclick="showTab('clients')">View clients</button>
-        </div>
-        <div class="card">
-          <h3>📒 Practice</h3>
-          <p class="muted small">Record transactions using debit and credit.</p>
-          <button class="btn" onclick="showTab('books')">Start practising</button>
-        </div>
-        <div class="card">
-          <h3>🏆 Your progress</h3>
-          <p class="muted small">Check your XP, completed lessons, and rank.</p>
-          <button class="btn" onclick="showTab('progress')">View progress</button>
-        </div>
-      </div>
+<section class="page" id="progress">
+<h2>Your progress</h2>
+<div class="card">
+  <h3 id="rankProgress">Beginner Accountant</h3>
+  <strong><span id="xpProgress">0</span> XP</strong>
+  <div class="progress"><div id="progressBar"></div></div>
+  <p class="muted small" id="nextRank"></p>
+</div>
+<div class="card"><h3>Achievements</h3><div id="achievements"></div></div>
+</section>
 
-      <div class="notice">
-        This is a fictional learning simulator. It does not provide real accounting, tax, or financial services.
-      </div>
-    </section>
-
-    <section class="page" id="lessons">
-      <h2>Accounting lessons</h2>
-      <p class="muted">Complete each lesson and answer its question to earn 10 XP.</p>
-      <div id="lessonList"></div>
-    </section>
-
-    <section class="page" id="clients">
-      <div class="lesson-head">
-        <div>
-          <h2>Fictional clients</h2>
-          <p class="muted">Practise understanding different businesses.</p>
-        </div>
-        <button class="btn" onclick="generateClient()">+ New client</button>
-      </div>
-      <div id="clientList"></div>
-    </section>
-
-    <section class="page" id="books">
-      <h2>Bookkeeping practice</h2>
-      <p class="muted">Choose the correct debit and credit accounts for each transaction.</p>
-      <div class="notice">
-        Remember: each transaction has at least two sides. In these exercises, the debit and credit amounts must balance.
-      </div>
-      <div id="taskList" style="margin-top:15px"></div>
-    </section>
-
-    <section class="page" id="progress">
-      <h2>Your progress</h2>
-      <div class="card">
-        <h3 id="progressRank">Beginner Accountant</h3>
-        <strong><span id="progressXP">0</span> XP earned</strong>
-        <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
-        <p class="muted small" id="progressNext"></p>
-      </div>
-      <div class="grid">
-        <div class="stat"><span>Lessons finished</span><strong id="progressLessons">0</strong></div>
-        <div class="stat"><span>Bookkeeping tasks finished</span><strong id="progressTasks">0</strong></div>
-      </div>
-      <div class="card">
-        <h3>Achievements</h3>
-        <div id="achievements"></div>
-      </div>
-    </section>
-
-    <section class="page" id="settings">
-      <h2>Settings</h2>
-      <div class="card">
-        <h3>Your trainee profile</h3>
-        <div class="field">
-          <label for="userName">Display name</label>
-          <input id="userName" maxlength="24" placeholder="Trainee">
-        </div>
-        <button class="btn" onclick="saveName()">Save name</button>
-      </div>
-      <div class="card">
-        <h3>Local progress</h3>
-        <p class="muted small">Your progress is saved on this device in your browser. It does not automatically sync to other devices.</p>
-        <button class="btn secondary" onclick="exportProgress()">Export progress</button>
-        <div class="actions">
-          <button class="btn secondary" onclick="document.getElementById('importFile').click()">Import progress</button>
-          <input id="importFile" type="file" accept="application/json" hidden onchange="importProgress(event)">
-        </div>
-      </div>
-      <div class="card">
-        <h3>Reset app progress</h3>
-        <p class="muted small">This permanently clears your lessons, XP, clients, and practice progress on this device.</p>
-        <button class="btn secondary" onclick="resetProgress()">Reset all progress</button>
-      </div>
-    </section>
-  </main>
-
-  <footer>Ledger Academy · Educational simulator · All values in EUR (€)</footer>
+<section class="page" id="settings">
+<h2>Settings</h2>
+<div class="card">
+  <h3>Trainee profile</h3>
+  <label for="nameInput">Display name</label>
+  <input id="nameInput" maxlength="24" placeholder="Your name">
+  <button class="btn" onclick="saveName()">Save name</button>
+</div>
+<div class="card">
+  <h3>Progress backup</h3>
+  <p class="muted small">Export your progress to transfer it to another device, or import a previous backup.</p>
+  <button class="btn" onclick="exportData()">Export progress</button>
+  <label for="importInput">Import progress file</label>
+  <input id="importInput" type="file" accept="application/json" onchange="importData(event)">
+</div>
+<div class="card">
+  <h3>Reset</h3>
+  <p class="muted small">Delete all locally saved progress.</p>
+  <button class="btn secondary" onclick="resetData()">Reset all progress</button>
+</div>
+</section>
+</main>
+<footer>Ledger Academy · Learning simulator · EUR (€)</footer>
 </div>
 
 <script>
-"use strict";
+const KEY="ledgerAcademy_v4";
+const defaults={xp:0,lessons:[],tasks:[],clients:[],name:"Trainee"};
+let data;
+try{data={...defaults,...JSON.parse(localStorage.getItem(KEY)||"{}")}}catch(e){data={...defaults}}
+if(!Array.isArray(data.lessons))data.lessons=[];
+if(!Array.isArray(data.tasks))data.tasks=[];
+if(!Array.isArray(data.clients))data.clients=[];
 
-const STORAGE_KEY = "ledgerAcademy_v3";
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function rank(){if(data.xp>=120)return["Junior Accountant",120,200];if(data.xp>=70)return["Accounting Assistant",70,120];if(data.xp>=30)return["Trainee Accountant",30,70];return["Beginner Accountant",0,30]}
+function money(n){return new Intl.NumberFormat("en-IE",{style:"currency",currency:"EUR"}).format(n)}
+function feedback(id,msg,good){const el=document.getElementById(id);el.textContent=msg;el.className="feedback show";el.style.color=good?"var(--green)":"#ff7777"}
 
-const defaultState = {
-  xp: 0,
-  completedLessons: [],
-  completedTasks: [],
-  clients: [],
-  name: "Trainee"
-};
-
-let state = loadState();
-
-function loadState() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-    if (saved && typeof saved === "object") {
-      return {
-        ...defaultState,
-        ...saved,
-        completedLessons: Array.isArray(saved.completedLessons) ? saved.completedLessons : [],
-        completedTasks: Array.isArray(saved.completedTasks) ? saved.completedTasks : [],
-        clients: Array.isArray(saved.clients) ? saved.clients : []
-      };
-    }
-  } catch (error) {
-    console.warn("Could not load saved progress:", error);
-  }
-  return structuredClone(defaultState);
+const answers=[0,1,2,0,1,2,0,1];
+const explanations=[
+"Bookkeeping records financial transactions.",
+"Bank cash is an asset.",
+"An unpaid supplier invoice is a liability.",
+"Sales generate revenue.",
+"Rent is an expense.",
+"Debits and credits must balance.",
+"A sales invoice documents a sale.",
+"Accounts receivable is money customers owe."
+];
+function answerLesson(i){
+ if(data.lessons.includes(i))return;
+ const v=document.getElementById("q"+i).value;
+ if(v===""){feedback("f"+i,"Choose an answer first.",false);return}
+ if(Number(v)===answers[i]){
+  data.lessons.push(i);data.xp+=10;save();
+  feedback("f"+i,"Correct! "+explanations[i]+" +10 XP",true);
+ }else feedback("f"+i,"Not quite. Try again.",false);
 }
 
-function saveState() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  renderAll();
-}
-
-function showTab(name) {
-  const target = document.getElementById(name);
-  if (!target) return;
-
-  document.querySelectorAll(".page").forEach(page => {
-    page.classList.toggle("active", page.id === name);
-  });
-
-  document.querySelectorAll(".tab").forEach(tab => {
-    tab.classList.toggle("active", tab.dataset.tab === name);
-  });
-
-  renderAll();
-}
-
-document.querySelectorAll(".tab").forEach(tab => {
-  tab.addEventListener("click", () => showTab(tab.dataset.tab));
-});
-
-const lessons = [
-  {
-    title: "What is bookkeeping?",
-    text: "Bookkeeping is the process of recording a business's financial transactions. It helps a business understand what it earns, spends, owns, and owes.",
-    question: "What is the main purpose of bookkeeping?",
-    answers: ["Recording financial transactions", "Designing advertisements", "Hiring employees"],
-    correct: 0,
-    explanation: "Correct! Bookkeeping records financial activity so it can be understood and reviewed."
-  },
-  {
-    title: "Assets",
-    text: "Assets are resources a business owns or controls. Examples include cash, bank balances, equipment, vehicles, and inventory.",
-    question: "Which of these is an asset?",
-    answers: ["Rent expense", "Cash in the bank", "Sales revenue"],
-    correct: 1,
-    explanation: "Cash in the bank is an asset because it is a resource the business controls."
-  },
-  {
-    title: "Liabilities",
-    text: "Liabilities are amounts a business owes to other people or organisations. Examples include loans and unpaid supplier invoices.",
-    question: "A business has an unpaid supplier invoice. What is it?",
-    answers: ["An asset", "Revenue", "A liability"],
-    correct: 2,
-    explanation: "An unpaid supplier invoice is a liability because the business owes money."
-  },
-  {
-    title: "Revenue",
-    text: "Revenue is money earned from the normal activities of a business, such as selling products or providing services.",
-    question: "A shop sells a product to a customer. What does it earn?",
-    answers: ["Revenue", "A liability", "An expense"],
-    correct: 0,
-    explanation: "Selling products is a normal business activity that generates revenue."
-  },
-  {
-    title: "Expenses",
-    text: "Expenses are costs incurred while running a business. Common examples include rent, electricity, wages, and advertising.",
-    question: "Which one is normally an expense?",
-    answers: ["Owner capital", "Office rent", "Bank balance"],
-    correct: 1,
-    explanation: "Office rent is a cost of running the business, so it is an expense."
-  },
-  {
-    title: "Debit and credit",
-    text: "Double-entry bookkeeping records each transaction in at least two accounts. Total debits must equal total credits.",
-    question: "In a balanced transaction, total debits must...",
-    answers: ["Be higher than credits", "Be lower than credits", "Equal total credits"],
-    correct: 2,
-    explanation: "Correct! The total debit amount must always equal the total credit amount."
-  },
-  {
-    title: "Invoices",
-    text: "An invoice documents a sale or purchase. It normally includes the parties, date, description, amounts, and payment details.",
-    question: "What does a sales invoice usually document?",
-    answers: ["A sale to a customer", "A staff holiday", "A company logo"],
-    correct: 0,
-    explanation: "A sales invoice documents goods or services sold to a customer."
-  },
-  {
-    title: "Accounts receivable",
-    text: "Accounts receivable represents money customers owe a business for goods or services already provided.",
-    question: "A customer has not paid an invoice yet. The amount is...",
-    answers: ["Accounts payable", "Accounts receivable", "Owner capital"],
-    correct: 1,
-    explanation: "The customer owes the business money, so it is accounts receivable."
-  }
+const accounts=["Bank","Cash","Owner Capital","Rent Expense","Supplies Expense","Sales Revenue","Inventory","Accounts Payable","Accounts Receivable"];
+const exercises=[
+["Owner invests €2,000","The owner puts €2,000 into the business bank account.","Bank","Owner Capital",2000],
+["Pays €350 rent","The business pays rent from its bank account.","Rent Expense","Bank",350],
+["Buys €180 supplies","The business buys supplies and pays cash.","Supplies Expense","Cash",180],
+["Makes a €750 sale","The business receives cash from a sale.","Cash","Sales Revenue",750],
+["Buys €500 inventory on credit","The business receives inventory and will pay later.","Inventory","Accounts Payable",500],
+["Customer pays €400","A customer pays an amount previously owed.","Bank","Accounts Receivable",400]
 ];
 
-const tasks = [
-  {
-    title: "Owner invests €2,000",
-    description: "The owner puts €2,000 of personal money into the business bank account.",
-    debit: "Bank",
-    credit: "Owner Capital",
-    amount: 2000,
-    explanation: "Bank increases as an asset (debit). Owner capital increases (credit)."
-  },
-  {
-    title: "Pays €350 rent",
-    description: "The business pays €350 rent from its bank account.",
-    debit: "Rent Expense",
-    credit: "Bank",
-    amount: 350,
-    explanation: "Rent expense increases (debit). Bank decreases (credit)."
-  },
-  {
-    title: "Buys €180 supplies",
-    description: "The business buys office supplies for €180 and pays cash.",
-    debit: "Supplies Expense",
-    credit: "Cash",
-    amount: 180,
-    explanation: "Supplies expense increases (debit). Cash decreases (credit)."
-  },
-  {
-    title: "Makes a €750 cash sale",
-    description: "The business receives €750 cash from a sale.",
-    debit: "Cash",
-    credit: "Sales Revenue",
-    amount: 750,
-    explanation: "Cash increases (debit). Sales revenue increases (credit)."
-  },
-  {
-    title: "Buys €500 inventory on credit",
-    description: "The business receives €500 of inventory but will pay the supplier later.",
-    debit: "Inventory",
-    credit: "Accounts Payable",
-    amount: 500,
-    explanation: "Inventory increases (debit). The amount owed to the supplier increases (credit)."
-  },
-  {
-    title: "Customer pays €400",
-    description: "A customer pays €400 they previously owed. The money enters the business bank account.",
-    debit: "Bank",
-    credit: "Accounts Receivable",
-    amount: 400,
-    explanation: "Bank increases (debit). Accounts receivable decreases (credit)."
-  }
-];
-
-const accountOptions = [
-  "Bank",
-  "Cash",
-  "Owner Capital",
-  "Rent Expense",
-  "Supplies Expense",
-  "Sales Revenue",
-  "Inventory",
-  "Accounts Payable",
-  "Accounts Receivable",
-  "Equipment",
-  "Wages Expense",
-  "Utilities Expense"
-];
-
-function rankInfo(xp) {
-  if (xp >= 120) return { name: "Junior Accountant", min: 120, next: 200 };
-  if (xp >= 70) return { name: "Accounting Assistant", min: 70, next: 120 };
-  if (xp >= 30) return { name: "Trainee Accountant", min: 30, next: 70 };
-  return { name: "Beginner Accountant", min: 0, next: 30 };
+function renderTasks(){
+ const root=document.getElementById("taskList");
+ root.innerHTML="";
+ exercises.forEach((t,i)=>{
+ const done=data.tasks.includes(i);
+ const div=document.createElement("div");div.className="task";
+ div.innerHTML=`<h3>${i+1}. ${t[0]} ${done?"✓":""}</h3><p class="muted small">${t[1]}</p>
+ <label>Debit account</label><select id="d${i}" ${done?"disabled":""}><option value="">Choose debit...</option>${accounts.map(a=>`<option>${a}</option>`).join("")}</select>
+ <label>Credit account</label><select id="c${i}" ${done?"disabled":""}><option value="">Choose credit...</option>${accounts.map(a=>`<option>${a}</option>`).join("")}</select>
+ <p>Amount: <strong>${money(t[4])}</strong></p>
+ <button class="btn" ${done?"disabled":""} onclick="checkTask(${i})">${done?"Completed":"Check transaction"}</button>
+ <div class="feedback" id="tf${i}"></div>`;
+ root.appendChild(div);
+ });
+}
+function checkTask(i){
+ if(data.tasks.includes(i))return;
+ const d=document.getElementById("d"+i).value,c=document.getElementById("c"+i).value;
+ if(!d||!c){feedback("tf"+i,"Choose both accounts.",false);return}
+ if(d===exercises[i][2]&&c===exercises[i][3]){
+ data.tasks.push(i);data.xp+=10;save();feedback("tf"+i,"Correct! "+exercises[i][2]+" is debited and "+exercises[i][3]+" is credited. +10 XP",true);
+ }else feedback("tf"+i,"Not quite. Check the transaction again.",false);
 }
 
-function money(value) {
-  return new Intl.NumberFormat("en-IE", {
-    style: "currency",
-    currency: "EUR",
-    maximumFractionDigits: 2
-  }).format(value);
+const names=["Caffè Aurora","Northside Market","Studio Forma","GreenBuild SRL","PixelWorks","Bella Moda","Fresh Basket","AutoSprint","NovaTech","Urban Bakery"];
+const types=["Coffee shop","Retail store","Design studio","Construction company","Technology business","Clothing shop","Grocery store"];
+function generateClient(){
+ data.clients.unshift({id:Date.now(),name:names[Math.floor(Math.random()*names.length)],type:types[Math.floor(Math.random()*types.length)],revenue:Math.floor(Math.random()*9000+1000),expenses:Math.floor(Math.random()*5000+500),invoices:Math.floor(Math.random()*15+1)});
+ data.clients=data.clients.slice(0,30);save();
 }
-
-function renderHome() {
-  const info = rankInfo(state.xp);
-  const lessonCount = state.completedLessons.length;
-  const taskCount = state.completedTasks.length;
-
-  document.getElementById("welcomeTitle").textContent = "Welcome, " + state.name + ".";
-  document.getElementById("headerXP").textContent = state.xp;
-  document.getElementById("homeXP").textContent = state.xp;
-  document.getElementById("homeLessons").textContent = lessonCount + "/8";
-  document.getElementById("homeTasks").textContent = taskCount + "/6";
-  document.getElementById("homeRank").textContent = info.name;
-
-  const progress = info.next > info.min
-    ? Math.min(100, ((state.xp - info.min) / (info.nex
+function deleteClient(id){data.clients=data.clients.filter(c=>c.id!==id);save()}
+function renderClients(){
+ const root=document.getElementById("clientList");root.innerHTML="";
+ if(!data.clients.length){root.innerHTML='<div class="card"><p>No clients yet. Generate your first fictional client!</p></div>';return}
+ data.clients.forEach(c=>{
+ const div=document.createElement("div");div.className="client";
+ const profit=c.revenue-c.expenses;
+ div.innerHTML=`<h3>${safe(c.name)}</h3><p class="muted small">${safe(c.type)} · Fictional client</p>
+ <div class="grid"><p>Revenue<br><strong>${money(c.revenue)}</strong></p><p>Expenses<br><strong>${money(c.expenses)}</strong></p><p>Invoices<br><strong>${c.invoices}</strong></p><p>Difference<br><strong>${money(profit)}</strong></p></div>
+ <button class="btn secondary" onclick="deleteClient(${Number(c.id)})">Delete client</button>`;
+ root.appendChild(div);
+ });
+}
+function safe(s){return String(s).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))}
+function render(){
+ const r=rank(),pct=Math.min(100,(data.xp-r[1])/(r[2]-r[1])*100);
+ document.getElementById("xpTop").textContent=data.xp;
+ document.getElementById("xpHome").textContent=data.xp;
+ document.getElementById("xpProgress").textContent=data.xp;
+ document.getElementById("welcome").textContent="Welcome, "+data.name+".";
+ document.getElementById("lessonCount").textContent=data.lessons.length+"/8";
+ document.getElementById("taskCount").textContent=data.tasks.length+"/6";
+ document.getElementById("rankHome").textContent=r[0];
+ document.getElementById("rankProgress").textContent=r[0];
+ document.getElementById("homeBar").style.width=pct+"%";
+ document.getElementById("progressBar").style.width=pct+"%";
+ document.getElementById("rankText").textContent=r[2]-data.xp+" XP until your next rank.";
+ document.getElementById("nextRank").textContent=r[2]-data.xp+" XP until your next rank.";
+ document.getElementById("achievements").innerHTML=[
+ ["First lesson",data.lessons.length>=1],["Five lessons",data.lessons.length>=5],["All lessons",data.lessons.length>=8],
+ ["First practice task",data.tasks.length>=1],["All practice tasks",data.tasks.length>=6],["First client",data.clients.length>=1],["100 XP",data.xp>=100]
+ ].map(a=>`<p>${a[1]?"✅":"🔒"} ${a[0]}</p>`).join("");
+ data.lessons.forEach(i=>{const s=document.getElementById("q"+i);if(s)s.disabled=true});
+ renderClients();renderTasks();
+ const name=document.getElementById("nameInput");if(document.activeElement!==name)name.value=data.name;
+}
+function saveName(){const n=document.getElementById("nameInput").value.trim();if(!n)return alert("Enter a name first.");data.name=n.slice(0,24);save()}
+function exportData(){
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="ledger-academy-progress.json";a.click();URL.revokeObjectURL(url);
+}
+function importData(e){
+ const file=e.target.files[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{try{
+ const x=JSON.parse(reader.result);
+ if(!Array.isArray(x.lessons)||!Array.isArray(x.tasks))throw Error();
+ data={...defaults,...x};save();alert("Progress imported!");
+ }catch(err){alert("Invalid progress file.")}};
+ reader.readAsText(file);
+}
+function resetData(){
+ if(!confirm("Delete all saved progress?"))return;
+ data={...defaults,lessons:[],tasks:[],clients:[]};save();
+}
+render();
+if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(console.error))}
+</script>
+</body>
+</html>
