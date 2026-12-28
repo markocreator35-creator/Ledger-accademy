@@ -1,0 +1,20 @@
+
+{
+  "name": "Ledger Academy",
+  "short_name": "Ledger",
+  "description": "Learn bookkeeping through lessons and fictional clients.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f6fb",
+  "theme_color": "#7167f5",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
